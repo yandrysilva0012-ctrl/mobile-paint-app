@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Mobile Paint Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <div class="canvas-container">
+      <canvas id="bgCanvas"></canvas>
+      <canvas id="paintCanvas"></canvas>
+    </div>
+
+    <div class="toolbar">
+      
+      <div class="tool-group">
+        <button id="brushBtn" class="tool-btn active" title="Pincel">存放🖌️</button>
+        <button id="airbrushBtn" class="tool-btn" title="Aerógrafo">💨</button>
+        <button id="lineBtn" class="tool-btn" title="Regla">📏</button>
+        <button id="eyedropperBtn" class="tool-btn" title="Pipeta">🧪</button>
+        <button id="eraserBtn" class="tool-btn" title="Borrador">🧽</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tool-group">
+        <div class="color-wrapper">
+          <input type="color" id="colorPicker" value="#4F46E5">
+        </div>
+        <div class="range-wrapper">
+          <input type="range" id="lineWidth" min="3" max="50" value="10">
+        </div>
+        <div id="brushPreview" class="brush-preview"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tool-group">
+        <button id="undoBtn" class="tool-btn history-btn" title="Deshacer">↩️</button>
+        <button id="redoBtn" class="tool-btn history-btn" title="Rehacer">↪️</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tool-group">
+        <button id="themeBtn" class="tool-btn" title="Fondo">🌙</button>
+        <button id="clearBtn" class="action-btn delete">Borrar</button>
+        <button id="downloadBtn" class="action-btn save">💾 Guardar</button>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

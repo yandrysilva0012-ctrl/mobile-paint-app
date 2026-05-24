@@ -1,0 +1,196 @@
+:root {
+  --primary-color: #4f46e5;
+  --bg-toolbar: rgba(255, 255, 255, 0.92);
+  --shadow-premium: 0 -4px 20px rgba(0, 0, 0, 0.08), 0 10px 20px rgba(0, 0, 0, 0.05);
+  --border-color: #e5e7eb;
+}
+
+/* Reseteo del sistema para evitar comportamientos web y simular app móvil nativa */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent; /* Quita el cuadro azul feo al tocar botones en Android/iOS */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  position: fixed; /* Bloquea la pantalla en smartphones */
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none; /* Bloquea gestos como arrastrar para actualizar página */
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Lienzo de dibujo expandido de fondo */
+.canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#bgCanvas {
+  background-color: #ffffff;
+  transition: background-color 0.3s ease;
+}
+
+#bgCanvas.dark-mode {
+  background-color: #1a1a1e;
+}
+
+#paintCanvas {
+  cursor: crosshair;
+}
+
+/* LA BARRA INFERIOR: Diseñada para operar con los pulgares */
+.toolbar {
+  position: absolute;
+  bottom: 20px; /* Separación del borde inferior táctil */
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-toolbar);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 10px 16px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-premium);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 100;
+  width: 92vw; /* Se ajusta dinámicamente al ancho del dispositivo */
+  max-width: 650px;
+  overflow-x: auto; /* Si el móvil es muy angosto, permite deslizar los botones con el dedo */
+  scrollbar-width: none; /* Oculta barras de scroll */
+}
+
+.toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 30px;
+  background-color: var(--border-color);
+  flex-shrink: 0;
+}
+
+/* Botones de control táctil optimizados en tamaño (Mínimo 44px para dedos) */
+.tool-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn.active {
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+/* Selector de color redondo e intuitivo */
+.color-wrapper {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px white, 0 0 0 3px #cbd5e1;
+  flex-shrink: 0;
+}
+
+#colorPicker {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  border: none;
+}
+
+/* Controles de slider compactos para pantallas chicas */
+.range-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+#lineWidth {
+  cursor: pointer;
+  accent-color: var(--primary-color);
+  width: 70px; /* Ancho optimizado para móviles */
+}
+
+.brush-preview {
+  width: 10px;
+  height: 10px;
+  background-color: #4f46e5;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid white;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+
+/* Botones directos de Borrar y Guardar */
+.action-btn {
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.action-btn.delete { background-color: #ef4444; }
+.action-btn.save { background-color: #10b981; }
+
+/* Cambios estéticos cuando pasamos la interfaz a modo oscuro */
+body:has(#bgCanvas.dark-mode) .toolbar {
+  background: rgba(30, 30, 35, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  --border-color: #2d2d34;
+}
+
+body:has(#bgCanvas.dark-mode) .tool-btn {
+  color: white;
+}
